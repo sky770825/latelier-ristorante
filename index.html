@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Atelier — 義式 Fine Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Lato', sans-serif;
+      color: #2C2C2C;
+      background: #FAF7F2;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    /* ========== CSS VARIABLES ========== */
+    :root {
+      --primary: #722F37;
+      --accent: #C4A35A;
+      --bg: #FAF7F2;
+      --text: #2C2C2C;
+      --white: #FFFFFF;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+      --radius: 12px;
+      --grid: 8px;
+    }
+
+    /* ========== NAVIGATION ========== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(114, 47, 55, 0.12);
+      padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .nav.scrolled { background: rgba(250, 247, 242, 0.98); box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem; font-weight: 700;
+      color: var(--primary); letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text);
+      font-size: 0.9rem; font-weight: 400; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--primary); color: var(--white);
+      padding: 10px 24px; border-radius: 24px;
+      text-decoration: none;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { background: #5C262C; transform: translateY(-1px); }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--primary); margin: 5px 0; transition: 0.3s; }
+
+    /* ========== SECTIONS BASE ========== */
+    section { position: relative; overflow: hidden; }
+
+    /* ========== HERO ========== */
+    .hero {
+      height: 100vh; min-height: 640px;
+      background: url('assets/images/hero.png') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.65) 100%);
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 0 24px; }
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Lato', sans-serif; font-size: 0.8rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--accent);
+      padding: 8px 24px; border-radius: 24px;
+      margin-bottom: 32px;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--white); font-weight: 700;
+      line-height: 1.1; margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.85); font-style: italic;
+      margin-bottom: 40px; letter-spacing: 0.04em;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent); color: var(--white);
+      font-family: 'Lato', sans-serif; font-size: 0.9rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 16px 48px; border-radius: 32px;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 24px rgba(196, 163, 90, 0.3);
+    }
+    .hero-cta:hover { background: #B08E4A; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(196, 163, 90, 0.4); }
+    .scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: bounce 2s infinite;
+    }
+    .scroll-indicator span {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.7); text-transform: uppercase;
+    }
+    .scroll-line { width: 1px; height: 32px; background: rgba(255,255,255,0.5); }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-8px); }
+      60% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    /* ========== ABOUT / 品牌故事 ========== */
+    .about {
+      background: var(--bg);
+      padding: 120px 48px;
+      display: flex; align-items: center; gap: 80px;
+      min-height: 80vh;
+    }
+    .about-text { flex: 1; max-width: 560px; }
+    .about-label {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px; font-weight: 700;
+    }
+    .about-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--primary); margin-bottom: 32px;
+      line-height: 1.25;
+    }
+    .about-body p {
+      font-size: 1.05rem; color: var(--text); margin-bottom: 24px;
+      line-height: 1.9;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+    .about-divider {
+      width: 48px; height: 2px; background: var(--accent);
+      margin: 32px 0;
+    }
+    .about-signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.25rem; color: var(--primary);
+      margin-top: 24px;
+    }
+    .about-image {
+      flex: 1; position: relative; min-width: 0;
+    }
+    .about-image img {
+      width: 100%; height: auto; border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-image::before {
+      content: ''; position: absolute; top: -16px; left: -16px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--accent); border-radius: var(--radius);
+      z-index: -1;
+    }
+
+    /* ========== MENU ========== */
+    .menu {
+      background: var(--white);
+      padding: 120px 48px;
+      text-align: center;
+    }
+    .menu-label {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700; margin-bottom: 8px;
+    }
+    .menu-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--primary); margin-bottom: 48px;
+    }
+
+    /* Tabs */
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 8px;
+      margin-bottom: 56px;
+    }
+    .menu-tab {
+      padding: 12px 32px;
+      border: 1px solid rgba(114, 47, 55, 0.2);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Lato', sans-serif; font-size: 0.85rem;
+      letter-spacing: 0.06em; cursor: pointer;
+      border-radius: 24px;
+      transition: all 0.3s;
+    }
+    .menu-tab.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+    .menu-tab:hover:not(.active) { border-color: var(--accent); color: var(--primary); }
+
+    /* Tab content */
+    .menu-content { display: none; }
+    .menu-content.active { display: block; }
+
+    /* Card grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--bg); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: left;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .menu-card-image {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      display: block;
+    }
+    .menu-card-body { padding: 24px; }
+    .menu-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--primary); margin-bottom: 8px;
+    }
+    .menu-card-desc {
+      font-size: 0.9rem; color: #666; line-height: 1.6; margin-bottom: 12px;
+    }
+    .menu-card-price {
+      font-size: 1.15rem; font-weight: 700; color: var(--accent);
+    }
+
+    /* Package promo */
+    .menu-package {
+      margin-top: 80px;
+      background: linear-gradient(135deg, var(--primary), #5C262C);
+      border-radius: var(--radius);
+      padding: 56px 48px;
+      display: flex; align-items: center; gap: 48px;
+      text-align: left;
+      box-shadow: var(--shadow-lg);
+    }
+    .menu-package-image {
+      flex-shrink: 0; width: 280px;
+    }
+    .menu-package-image img {
+      width: 100%; border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .menu-package-text { flex: 1; }
+    .menu-package-tag {
+      display: inline-block;
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--accent);
+      padding: 4px 16px; border-radius: 16px;
+      margin-bottom: 16px;
+    }
+    .menu-package-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--white); margin-bottom: 12px;
+    }
+    .menu-package-desc { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.8; }
+    .menu-package-price {
+      font-size: 2.25rem; font-weight: 700; color: var(--accent);
+      font-family: 'Playfair Display', serif;
+    }
+    .menu-package-price span { font-size: 1rem; font-weight: 400; color: rgba(255,255,255,0.6); margin-left: 8px; }
+
+    /* ========== RESERVATION ========== */
+    .reservation {
+      background: var(--bg);
+      padding: 120px 48px;
+      display: flex; align-items: flex-start; gap: 80px;
+    }
+    .reservation-info { flex: 1; max-width: 480px; }
+    .reservation-label {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); font-weight: 700; margin-bottom: 8px;
+    }
+    .reservation-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--primary); margin-bottom: 32px; line-height: 1.25;
+    }
+    .reservation-info-items { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+    .reservation-info-item { display: flex; gap: 16px; align-items: flex-start; }
+    .reservation-info-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(196, 163, 90, 0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--accent);
+    }
+    .reservation-info-text h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--primary); margin-bottom: 2px; }
+    .reservation-info-text p { font-size: 0.85rem; color: #666; line-height: 1.6; }
+    .reservation-divider {
+      width: 48px; height: 2px; background: var(--accent); margin: 32px 0;
+    }
+
+    /* Form */
+    .reservation-form-wrap { flex: 1; }
+    .reservation-form {
+      background: var(--white); padding: 48px; border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    .form-row { display: flex; gap: 24px; margin-bottom: 24px; }
+    .form-group { flex: 1; display: flex; flex-direction: column; }
+    .form-group.full { width: 100%; }
+    .form-group label {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text); margin-bottom: 8px;
+    }
+    .form-group label .required { color: var(--primary); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 14px 16px;
+      border: 1px solid #D4CEC4;
+      border-radius: 8px;
+      font-family: 'Lato', sans-serif; font-size: 0.95rem;
+      color: var(--text); background: var(--bg);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(196, 163, 90, 0.15);
+    }
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error {
+      border-color: #D32F2F;
+      box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+    }
+    .form-group input.success,
+    .form-group select.success,
+    .form-group textarea.success {
+      border-color: #2E7D32;
+    }
+    .form-error {
+      font-size: 0.75rem; color: #D32F2F; margin-top: 6px; display: none;
+    }
+    .form-error.visible { display: block; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: var(--primary); color: var(--white);
+      border: none; border-radius: 8px;
+      font-family: 'Lato', sans-serif; font-size: 0.9rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: #5C262C; transform: translateY(-1px); }
+    .form-submit:active { transform: translateY(0); }
+
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.6);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.4s, visibility 0.4s;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: var(--white); padding: 56px 48px;
+      border-radius: var(--radius); text-align: center;
+      max-width: 480px; width: 90%;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform 0.4s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-icon {
+      width: 72px; height: 72px; background: rgba(196, 163, 90, 0.15);
+      border-radius: 50%; margin: 0 auto 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem; color: var(--primary); margin-bottom: 12px;
+    }
+    .modal-text { font-size: 0.95rem; color: #666; margin-bottom: 32px; line-height: 1.8; }
+    .modal-close {
+      padding: 12px 40px;
+      background: var(--accent); color: var(--white);
+      border: none; border-radius: 24px;
+      font-family: 'Lato', sans-serif; font-size: 0.85rem;
+      font-weight: 700; letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .modal-close:hover { background: #B08E4A; }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #1A1A1A; color: rgba(255,255,255,0.7);
+      padding: 72px 48px 40px;
+    }
+    .footer-grid {
+      display: flex; gap: 64px; max-width: 1200px;
+      margin: 0 auto 48px;
+      flex-wrap: wrap;
+    }
+    .footer-brand { flex: 1; min-width: 240px; }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--white); margin-bottom: 12px;
+    }
+    .footer-brand-name span { color: var(--accent); }
+    .footer-brand-desc { font-size: 0.85rem; line-height: 1.8; }
+    .footer-col { flex: 1; min-width: 200px; }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--white); margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+    .footer-col p, .footer-col li {
+      font-size: 0.85rem; line-height: 2; width:max-content;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 32px; text-align: center;
+      font-size: 0.8rem; color: rgba(255,255,255,0.4);
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .about { flex-direction: column; padding: 80px 32px; gap: 48px; }
+      .about-text { max-width: 100%; }
+      .reservation { flex-direction: column; padding: 80px 32px; gap: 48px; }
+      .reservation-info { max-width: 100%; }
+      .menu-package { flex-direction: column; text-align: center; padding: 40px 24px; }
+      .menu-package-image { width: 200px; }
+    }
+    @media (max-width: 768px) {
+      .nav { padding: 0 24px; height: 64px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--bg); padding: 24px; gap: 16px;
+        border-bottom: 1px solid rgba(114, 47, 55, 0.1);
+      }
+      .hamburger { display: block; }
+      .nav-cta { display: none; }
+      .hero { min-height: 100vh; }
+      .hero-title { font-size: 2.5rem; }
+      .about { padding: 64px 24px; }
+      .about-image::before { display: none; }
+      .menu { padding: 64px 24px; }
+      .menu-tabs { flex-wrap: wrap; gap: 8px; }
+      .menu-tab { padding: 10px 20px; font-size: 0.8rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .reservation { padding: 64px 24px; }
+      .reservation-form { padding: 32px 24px; }
+      .form-row { flex-direction: column; gap: 16px; }
+      .footer { padding: 48px 24px 32px; }
+      .footer-grid { flex-direction: column; gap: 40px; }
+    }
+    @media (max-width: 480px) {
+      .hero-tag { font-size: 0.7rem; padding: 6px 16px; }
+      .hero-cta { padding: 14px 32px; font-size: 0.8rem; }
+      .menu-package-price { font-size: 1.75rem; }
+      .modal { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav" id="navbar">
+    <a href="#" class="nav-logo">L'<span>Atelier</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">首頁</a></li>
+      <li><a href="#about">品牌故事</a></li>
+      <li><a href="#menu">精選菜單</a></li>
+      <li><a href="#reservation">線上訂位</a></li>
+    </ul>
+    <a href="#reservation" class="nav-cta">線上訂位</a>
+    <button class="hamburger" id="hamburger" aria-label="選單">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Fine Dining · 台北</div>
+      <h1 class="hero-title">L'Atelier</h1>
+      <p class="hero-subtitle">一場關於味道與記憶的冒險</p>
+      <a href="#reservation" class="hero-cta">線上訂位</a>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== 品牌故事 SECTION ========== -->
+  <section class="about" id="about">
+    <div class="about-text">
+      <div class="about-label">La Nostra Storia</div>
+      <h2 class="about-title">以食材為筆，以味蕾為畫布</h2>
+      <div class="about-divider"></div>
+      <div class="about-body">
+        <p>L'Atelier，法文意為「工作坊」——對我們而言，廚房即是一間充滿創造力的工作室。主廚將每一道料理視為一件正在成形的藝術品：從清晨市場的第一縷香氣，到餐盤上最後一抹醬汁的弧度，每一步都注入對細節的執著。</p>
+        <p>我們相信，真正的 Fine Dining 不是在菜單上堆砌奢華食材，而是以最純粹的義式傳統為根基，結合當季在地風土，讓每口滋味都能喚起一段記憶——可能是托斯卡尼的午後陽光，或是西西里海岸的一絲海風。</p>
+        <p>從自製手工義大利麵、低溫發酵的酸種麵包，到每日新鮮直送的海鮮，我們選擇走一條更費工的路，只因那是唯一能讓風味說出故事的方式。</p>
+      </div>
+      <p class="about-signature">— Chef Marco &amp; Team</p>
+    </div>
+    <div class="about-image">
+      <img src="assets/images/about.png" alt="L'Atelier 藝術化 Fine Dining 擺盤" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ========== 菜單 SECTION ========== -->
+  <section class="menu" id="menu">
+    <div class="menu-label">Il Nostro Menu</div>
+    <h2 class="menu-title">精選菜單</h2>
+
+    <!-- Tabs -->
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-tab="tab-a">食材分解圖</button>
+      <button class="menu-tab" data-tab="tab-b">組裝完成圖</button>
+      <button class="menu-tab" data-tab="tab-c">食譜卡片</button>
+    </div>
+
+    <!-- Tab A -->
+    <div class="menu-content active" id="tab-a">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="assets/images/menu-v2.png" alt="食材分解圖 1" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">松露野菇燉飯</h3>
+            <p class="menu-card-desc">經典義式燉飯，搭配新鮮野菇與黑松露醬，奶油般綿密口感中帶有森林的氣息</p>
+            <p class="menu-card-price">NT$ 680</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="assets/images/menu-v2.png" alt="食材分解圖 2" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">自製寬扁麵佐龍蝦</h3>
+            <p class="menu-card-desc">每日手作 Pappardelle，搭配半隻波士頓龍蝦與櫻桃番茄白酒醬汁</p>
+            <p class="menu-card-price">NT$ 1,280</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="assets/images/menu-v2.png" alt="食材分解圖 3" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">慢燉牛頰肉</h3>
+            <p class="menu-card-desc">12 小時低溫慢燉澳洲和牛頰，搭配滑順馬鈴薯泥與紅酒肉汁</p>
+            <p class="menu-card-price">NT$ 980</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab B -->
+    <div class="menu-content" id="tab-b">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="assets/images/menu-v3.png" alt="組裝完成圖 1" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">松露野菇燉飯</h3>
+            <p class="menu-card-desc">成品呈現：金黃燉飯上刨以新鮮黑松露片，香氣四溢</p>
+            <p class="menu-card-price">NT$ 680</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="assets/images/menu-v3.png" alt="組裝完成圖 2" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">自製寬扁麵佐龍蝦</h3>
+            <p class="menu-card-desc">成品呈現：手工麵條與龍蝦交織，點綴紫蘇花與橄欖油</p>
+            <p class="menu-card-price">NT$ 1,280</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="assets/images/menu-v3.png" alt="組裝完成圖 3" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">慢燉牛頰肉</h3>
+            <p class="menu-card-desc">成品呈現：軟嫩牛頰搭配絲滑薯泥與炙燒時蔬</p>
+            <p class="menu-card-price">NT$ 980</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab C -->
+    <div class="menu-content" id="tab-c">
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="assets/images/menu-v4.png" alt="食譜卡片 1" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">松露野菇燉飯</h3>
+            <p class="menu-card-desc">食譜卡：Carnaroli 米 / 牛肝菌 / 黑松露醬 / Parmigiano Reggiano / 自製蔬菜高湯</p>
+            <p class="menu-card-price">NT$ 680</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="assets/images/menu-v4.png" alt="食譜卡片 2" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">自製寬扁麵佐龍蝦</h3>
+            <p class="menu-card-desc">食譜卡：手作蛋黃麵 / 波士頓龍蝦 / 櫻桃番茄 / 白酒 / 羅勒 / 大蒜</p>
+            <p class="menu-card-price">NT$ 1,280</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="assets/images/menu-v4.png" alt="食譜卡片 3" class="menu-card-image" loading="lazy">
+          <div class="menu-card-body">
+            <h3 class="menu-card-title">慢燉牛頰肉</h3>
+            <p class="menu-card-desc">食譜卡：澳洲和牛頰 / 紅酒 / 百里香 / 胡蘿蔔 / 馬鈴薯泥 / 珍珠洋蔥</p>
+            <p class="menu-card-price">NT$ 980</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 套餐推廣區 -->
+    <div class="menu-package">
+      <div class="menu-package-image">
+        <img src="assets/images/package.png" alt="精選套餐" loading="lazy">
+      </div>
+      <div class="menu-package-text">
+        <div class="menu-package-tag">限時推出</div>
+        <h3 class="menu-package-title">主廚精選套餐</h3>
+        <p class="menu-package-desc">五道式套餐包含開胃小品、前菜、主菜、甜點與佐餐飲品。由 Chef Marco 親自設計，將當季最美好的風味濃縮於一場用餐體驗之中。</p>
+        <p class="menu-package-price">NT$ 888 <span>/ 每位</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 訂位 SECTION ========== -->
+  <section class="reservation" id="reservation">
+    <div class="reservation-info">
+      <div class="reservation-label">Prenotazione</div>
+      <h2 class="reservation-title">預約您的專屬體驗</h2>
+      <div class="reservation-info-items">
+        <div class="reservation-info-item">
+          <div class="reservation-info-icon">📍</div>
+          <div class="reservation-info-text">
+            <h4>地址</h4>
+            <p>台北市大安區敦化南路一段168號</p>
+          </div>
+        </div>
+        <div class="reservation-info-item">
+          <div class="reservation-info-icon">🕐</div>
+          <div class="reservation-info-text">
+            <h4>營業時間</h4>
+            <p>午餐 11:30 – 14:30（最後點餐 13:30）<br>晚餐 18:00 – 22:00（最後點餐 20:30）<br>每週一公休</p>
+          </div>
+        </div>
+        <div class="reservation-info-item">
+          <div class="reservation-info-icon">📞</div>
+          <div class="reservation-info-text">
+            <h4>電話</h4>
+            <p>02-2718-1688</p>
+          </div>
+        </div>
+        <div class="reservation-info-item">
+          <div class="reservation-info-icon">🎩</div>
+          <div class="reservation-info-text">
+            <h4>服裝要求</h4>
+            <p>Smart Casual · 請勿穿著短褲與拖鞋</p>
+          </div>
+        </div>
+      </div>
+      <div class="reservation-divider"></div>
+      <p style="font-size:0.9rem;color:#666;">座位有限，建議提前三日預約。<br>六人以上訂位請直接來電。</p>
+    </div>
+
+    <div class="reservation-form-wrap">
+      <form class="reservation-form" id="reservationForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">姓名 <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="請輸入您的姓名" required autocomplete="name">
+            <span class="form-error" id="nameError">請輸入姓名</span>
+          </div>
+          <div class="form-group">
+            <label for="phone">電話 <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="09XX-XXX-XXX" required autocomplete="tel">
+            <span class="form-error" id="phoneError">請輸入有效的電話號碼</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">日期 <span class="required">*</span></label>
+            <input type="date" id="date" name="date" required>
+            <span class="form-error" id="dateError">請選擇日期</span>
+          </div>
+          <div class="form-group">
+            <label for="time">時間 <span class="required">*</span></label>
+            <select id="time" name="time" required>
+              <option value="">請選擇時間</option>
+              <option value="11:30">11:30</option>
+              <option value="12:00">12:00</option>
+              <option value="12:30">12:30</option>
+              <option value="18:00">18:00</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+            </select>
+            <span class="form-error" id="timeError">請選擇時間</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">人數 <span class="required">*</span></label>
+            <select id="guests" name="guests" required>
+              <option value="">請選擇人數</option>
+              <option value="1">1 位</option>
+              <option value="2">2 位</option>
+              <option value="3">3 位</option>
+              <option value="4">4 位</option>
+              <option value="5">5 位</option>
+              <option value="6">6 位</option>
+              <option value="7">7 位</option>
+              <option value="8">8 位</option>
+              <option value="9">9 位</option>
+              <option value="10">10 位</option>
+              <option value="11">11 位</option>
+              <option value="12">12 位</option>
+            </select>
+            <span class="form-error" id="guestsError">請選擇人數</span>
+          </div>
+          <div class="form-group"></div>
+        </div>
+
+        <div class="form-group full" style="margin-bottom:24px;">
+          <label for="notes">特殊需求</label>
+          <textarea id="notes" name="notes" placeholder="過敏食材、座位偏好、慶祝場合…等"></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">確認訂位</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">L'<span>Atelier</span></div>
+        <p class="footer-brand-desc">一場關於味道與記憶的冒險。<br>以最純粹的義式傳統，結合當季在地風土，為您獻上每一道用心之作。</p>
+      </div>
+      <div class="footer-col">
+        <h4>聯絡資訊</h4>
+        <p>📍 台北市大安區敦化南路一段168號</p>
+        <p>📞 02-2718-1688</p>
+        <p>✉️ info@latelier.tw</p>
+      </div>
+      <div class="footer-col">
+        <h4>營業時間</h4>
+        <p>午餐 11:30 – 14:30</p>
+        <p>晚餐 18:00 – 22:00</p>
+        <p>每週一公休</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速連結</h4>
+        <ul>
+          <li><a href="#about" style="color:rgba(255,255,255,0.6);text-decoration:none;">品牌故事</a></li>
+          <li><a href="#menu" style="color:rgba(255,255,255,0.6);text-decoration:none;">精選菜單</a></li>
+          <li><a href="#reservation" style="color:rgba(255,255,255,0.6);text-decoration:none;">線上訂位</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 L'Atelier. All rights reserved. ｜ 隱私權政策 ｜ 營業登記號：北市餐館字第 2026-0888 號
+    </div>
+  </footer>
+
+  <!-- ========== 感謝彈窗 MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon">🍷</div>
+      <h3 class="modal-title">感謝您的預約</h3>
+      <p class="modal-text">我們已收到您的訂位資訊。<br>餐廳將於 24 小時內以電話或簡訊與您確認。<br>期待在 L'Atelier 與您相遇。</p>
+      <button class="modal-close" id="modalClose">我知道了</button>
+    </div>
+  </div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ── DOM refs ──
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      const form = document.getElementById('reservationForm');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalClose = document.getElementById('modalClose');
+      const dateInput = document.getElementById('date');
+      const menuTabs = document.querySelectorAll('.menu-tab');
+      const menuContents = document.querySelectorAll('.menu-content');
+
+      // ── Nav scroll effect ──
+      function onScroll() {
+        navbar.classList.toggle('scrolled', window.scrollY > 80);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // ── Hamburger menu ──
+      hamburger.addEventListener('click', function() {
+        navLinks.classList.toggle('open');
+      });
+
+      // Close mobile menu when clicking a link
+      navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          navLinks.classList.remove('open');
+        });
+      });
+
+      // ── Date picker: restrict to next 30 days ──
+      var today = new Date();
+      var yyyy = today.getFullYear();
+      var mm = String(today.getMonth() + 1).padStart(2, '0');
+      var dd = String(today.getDate()).padStart(2, '0');
+      dateInput.min = yyyy + '-' + mm + '-' + dd;
+
+      var maxDate = new Date(today);
+      maxDate.setDate(maxDate.getDate() + 30);
+      var myyyy = maxDate.getFullYear();
+      var mmm = String(maxDate.getMonth() + 1).padStart(2, '0');
+      var mdd = String(maxDate.getDate()).padStart(2, '0');
+      dateInput.max = myyyy + '-' + mmm + '-' + mdd;
+
+      // ── Menu tabs ──
+      menuTabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          var target = this.getAttribute('data-tab');
+
+          menuTabs.forEach(function(t) { t.classList.remove('active'); });
+          this.classList.add('active');
+
+          menuContents.forEach(function(c) { c.classList.remove('active'); });
+          document.getElementById(target).classList.add('active');
+        });
+      });
+
+      // ── Form validation helpers ──
+      function showError(inputId, errorId, message) {
+        var input = document.getElementById(inputId);
+        var error = document.getElementById(errorId);
+        input.classList.add('error');
+        input.classList.remove('success');
+        error.textContent = message;
+        error.classList.add('visible');
+      }
+
+      function showSuccess(inputId, errorId) {
+        var input = document.getElementById(inputId);
+        var error = document.getElementById(errorId);
+        input.classList.remove('error');
+        input.classList.add('success');
+        error.classList.remove('visible');
+      }
+
+      function clearValidation(inputId, errorId) {
+        var input = document.getElementById(inputId);
+        var error = document.getElementById(errorId);
+        input.classList.remove('error', 'success');
+        error.classList.remove('visible');
+      }
+
+      // Phone validation (Taiwan mobile format)
+      function validatePhone(value) {
+        return /^09\d{2}-?\d{3}-?\d{3}$/.test(value.replace(/\s/g, ''));
+      }
+
+      // ── Real-time validation ──
+      var nameInput = document.getElementById('name');
+      var phoneInput = document.getElementById('phone');
+      var timeSelect = document.getElementById('time');
+      var guestsSelect = document.getElementById('guests');
+
+      nameInput.addEventListener('blur', function() {
+        if (!this.value.trim()) {
+          showError('name', 'nameError', '請輸入姓名');
+        } else {
+          showSuccess('name', 'nameError');
+        }
+      });
+      nameInput.addEventListener('input', function() {
+        if (this.value.trim()) showSuccess('name', 'nameError');
+        else clearValidation('name', 'nameError');
+      });
+
+      phoneInput.addEventListener('blur', function() {
+        if (!this.value.trim()) {
+          showError('phone', 'phoneError', '請輸入電話號碼');
+        } else if (!validatePhone(this.value)) {
+          showError('phone', 'phoneError', '請輸入有效的手機號碼（如 0912-345-678）');
+        } else {
+          showSuccess('phone', 'phoneError');
+        }
+      });
+      phoneInput.addEventListener('input', function() {
+        if (validatePhone(this.value)) showSuccess('phone', 'phoneError');
+        else clearValidation('phone', 'phoneError');
+      });
+
+      dateInput.addEventListener('blur', function() {
+        if (!this.value) showError('date', 'dateError', '請選擇日期');
+        else showSuccess('date', 'dateError');
+      });
+      dateInput.addEventListener('change', function() {
+        if (this.value) showSuccess('date', 'dateError');
+      });
+
+      timeSelect.addEventListener('blur', function() {
+        if (!this.value) showError('time', 'timeError', '請選擇時間');
+        else showSuccess('time', 'timeError');
+      });
+      timeSelect.addEventListener('change', function() {
+        if (this.value) showSuccess('time', 'timeError');
+      });
+
+      guestsSelect.addEventListener('blur', function() {
+        if (!this.value) showError('guests', 'guestsError', '請選擇人數');
+        else showSuccess('guests', 'guestsError');
+      });
+      guestsSelect.addEventListener('change', function() {
+        if (this.value) showSuccess('guests', 'guestsError');
+      });
+
+      // ── Form submit ──
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var valid = true;
+
+        // Validate all fields
+        if (!nameInput.value.trim()) {
+          showError('name', 'nameError', '請輸入姓名');
+          valid = false;
+        }
+        if (!phoneInput.value.trim() || !validatePhone(phoneInput.value)) {
+          showError('phone', 'phoneError', '請輸入有效的手機號碼');
+          valid = false;
+        }
+        if (!dateInput.value) {
+          showError('date', 'dateError', '請選擇日期');
+          valid = false;
+        }
+        if (!timeSelect.value) {
+          showError('time', 'timeError', '請選擇時間');
+          valid = false;
+        }
+        if (!guestsSelect.value) {
+          showError('guests', 'guestsError', '請選擇人數');
+          valid = false;
+        }
+
+        if (!valid) {
+          // Scroll to first error
+          var firstError = form.querySelector('.error');
+          if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        // Success → show modal
+        modalOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+
+      // ── Modal close ──
+      function closeModal() {
+        modalOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+        form.reset();
+        // Clear all validation states
+        ['name','phone','date','time','guests'].forEach(function(id) {
+          var input = document.getElementById(id);
+          if (input) input.classList.remove('error', 'success');
+        });
+        ['nameError','phoneError','dateError','timeError','guestsError'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.remove('visible');
+        });
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+      });
+
+      // ── Smooth close mobile menu on outside click ──
+      document.addEventListener('click', function(e) {
+        if (!navbar.contains(e.target) && navLinks.classList.contains('open')) {
+          navLinks.classList.remove('open');
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
